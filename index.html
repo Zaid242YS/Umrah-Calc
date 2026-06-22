@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umrah Budget Calculator | Free Tool for American Muslims</title>
+    <meta name="description" content="Calculate your DIY Umrah costs from the USA. Free budget planning tool for American Muslims planning an independent pilgrimage.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #1B5E20;
+            --primary-green-light: #2E7D32;
+            --accent-gold: #D4AF37;
+            --accent-gold-light: #F4E4BA;
+            --cream: #FFFEF7;
+            --light-gray: #F8F9FA;
+            --medium-gray: #6C757D;
+            --dark-text: #212529;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #F5F5F0 100%);
+            min-height: 100vh;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        /* Decorative pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(27, 94, 32, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            font-weight: 400;
+        }
+        
+        /* Main Card */
+        .calculator-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+        
+        .card-header h2 {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        /* Budget Items */
+        .budget-item {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #EEEEEE;
+        }
+        
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark-text);
+            margin-bottom: 0.25rem;
+        }
+        
+        .item-info .estimate {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+        }
+        
+        .item-input {
+            position: relative;
+        }
+        
+        .item-input::before {
+            content: '$';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+        
+        .item-input input {
+            width: 120px;
+            padding: 0.7rem 0.75rem 0.7rem 1.75rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            text-align: right;
+        }
+        
+        .item-input input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1);
+        }
+        
+        .item-input input::placeholder {
+            color: #BDBDBD;
+        }
+        
+        /* Total Section */
+        .total-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+            margin: 1.5rem -1.5rem -1.5rem;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .total-label {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .total-amount {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        /* Typical Range */
+        .range-note {
+            text-align: center;
+            padding: 1rem;
+            background: var(--accent-gold-light);
+            margin: 1.5rem -1.5rem;
+            font-size: 0.85rem;
+            color: var(--primary-green);
+        }
+        
+        .range-note strong {
+            font-weight: 700;
+        }
+        
+        /* Tips Section */
+        .tips-section {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        
+        .tips-section h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tips-list {
+            list-style: none;
+        }
+        
+        .tips-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--dark-text);
+        }
+        
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, var(--accent-gold-light) 0%, #FFF8E1 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid var(--accent-gold);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .cta-section h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.75rem;
+        }
+        
+        .cta-section p {
+            font-size: 0.9rem;
+            color: var(--dark-text);
+            margin-bottom: 1.25rem;
+            opacity: 0.85;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(27, 94, 32, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(27, 94, 32, 0.4);
+        }
+        
+        .cta-price {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+        
+        .cta-price .old-price {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .cta-price .new-price {
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #E0E0E0;
+        }
+        
+        footer p {
+            font-size: 0.8rem;
+            color: var(--medium-gray);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dua {
+            font-family: 'Amiri', serif;
+            font-size: 0.95rem;
+            color: var(--primary-green);
+            font-style: italic;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+            }
+            
+            .budget-item {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            
+            .item-input input {
+                width: 100%;
+            }
+            
+            .total-section {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <h1>Umrah Budget Calculator</h1>
+            <p class="subtitle">For American Muslims Planning an Independent Pilgrimage</p>
+        </header>
+        
+        <main class="calculator-card">
+            <div class="card-header">
+                <h2>🕋 Estimate Your Umrah Costs</h2>
+            </div>
+            
+            <div class="card-body">
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Saudi Tourist eVisa</h3>
+                        <span class="estimate">Fixed cost: ~$180</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="visa" value="180" placeholder="180">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Round-Trip Flights (from USA)</h3>
+                        <span class="estimate">Typical range: $800 – $1,800</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="flights" placeholder="1200">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Hotels – Makkah (5-7 nights)</h3>
+                        <span class="estimate">Typical range: $500 – $1,500</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="makkah-hotel" placeholder="800">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Hotels – Madinah (3-5 nights)</h3>
+                        <span class="estimate">Typical range: $300 – $800</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="madinah-hotel" placeholder="500">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Local Transportation</h3>
+                        <span class="estimate">Careem/Uber: $100 – $200</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="transport" placeholder="150">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Food & Meals</h3>
+                        <span class="estimate">Typical range: $200 – $400</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="food" placeholder="300">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Miscellaneous</h3>
+                        <span class="estimate">ZamZam, gifts, etc.: $100 – $300</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="misc" placeholder="200">
+                    </div>
+                </div>
+                
+                <div class="budget-item">
+                    <div class="item-info">
+                        <h3>Travel Insurance (optional)</h3>
+                        <span class="estimate">Recommended: $50 – $100</span>
+                    </div>
+                    <div class="item-input">
+                        <input type="number" id="insurance" placeholder="75">
+                    </div>
+                </div>
+                
+                <div class="range-note">
+                    <strong>Typical Total Range:</strong> $3,000 – $6,000 for a 10-14 day independent Umrah
+                </div>
+                
+                <div class="total-section">
+                    <span class="total-label">Your Estimated Total</span>
+                    <span class="total-amount" id="total">$0</span>
+                </div>
+            </div>
+        </main>
+        
+        <section class="tips-section">
+            <h3>💡 Budget-Saving Tips</h3>
+            <ul class="tips-list">
+                <li>Book flights 3-6 months in advance for best prices</li>
+                <li>Travel outside Ramadan and Hajj season (June-October is cheapest)</li>
+                <li>Mid-week departures (Tue/Wed) often have lower fares</li>
+                <li>Hotels farther from Haram cost less — balance cost vs. convenience</li>
+                <li>Use Careem/Uber instead of taxis for transparent pricing</li>
+            </ul>
+        </section>
+        
+        <section class="cta-section">
+            <h3>Want the Complete DIY Umrah Planning Guide?</h3>
+            <p>Visa steps • Flight & hotel guidance • Packing checklists • Required apps • Ritual overview</p>
+            <a href="https://payhip.com/b/GXvcZ" target="_blank" class="cta-button">Get the Full Planning App →</a>
+            <p class="cta-price">
+                <span class="old-price">$47</span> 
+                <span class="new-price">$27</span> — Limited Time
+            </p>
+        </section>
+        
+        <footer>
+            <p>© Balanced Middle Path Academy, LLC</p>
+            <p class="dua">May Allah accept your Umrah and grant you a blessed journey. Ameen. 🤲</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Budget Calculator Logic
+        const inputs = document.querySelectorAll('input[type="number"]');
+        const totalDisplay = document.getElementById('total');
+        
+        function calculateTotal() {
+            let total = 0;
+            inputs.forEach(input => {
+                const value = parseFloat(input.value) || 0;
+                total += value;
+            });
+            totalDisplay.textContent = '$' + total.toLocaleString('en-US');
+        }
+        
+        // Add event listeners to all inputs
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+        
+        // Calculate initial total
+        calculateTotal();
+    </script>
+</body>
+</html>
